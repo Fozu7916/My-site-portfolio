@@ -86,7 +86,7 @@ export function ProjectDetailPage() {
 
       <Reveal className="content-card project-layers">
         <span className="eyebrow">Architecture</span>
-        <h2>Responsibilities kept apart.</h2>
+        <h2>Architecture things</h2>
         <div>
           {project.layers.map((layer, layerIndex) => (
             <div className="principle" key={layer.title}>

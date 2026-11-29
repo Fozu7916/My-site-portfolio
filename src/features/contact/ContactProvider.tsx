@@ -38,13 +38,13 @@ export function ContactProvider({ children }: PropsWithChildren) {
           <button className="modal-backdrop" type="button" onClick={close} aria-label="Close contact dialog" />
           <div className="contact-dialog__panel">
             <button ref={closeButtonRef} type="button" className="icon-button" onClick={close} aria-label="Close contact dialog">×</button>
-            <span className="eyebrow">Start a conversation</span>
-            <h2 id="contact-title">Let’s build something reliable.</h2>
-            <p>I am open to backend engineering roles and technical conversations.</p>
+            <span className="eyebrow">Contact</span>
+            <h2 id="contact-title">Let’s talk.</h2>
+            <p>Open to backend internships, junior roles, and engineering chats.</p>
             {profile.email && <p className="contact-dialog__email">{profile.email}</p>}
             <div className="contact-dialog__actions">
-              <a className="button button--primary" href={profile.telegramUrl} target="_blank" rel="noreferrer">Write on Telegram</a>
-              {profile.email && <a className="button button--ghost" href={`mailto:${profile.email}`}>Send an email</a>}
+              <a className="button button--primary" href={profile.telegramUrl} target="_blank" rel="noreferrer">Message on Telegram</a>
+              {profile.email && <a className="button button--ghost" href={`mailto:${profile.email}`}>Send email</a>}
             </div>
           </div>
         </div>
@@ -57,4 +57,4 @@ export function useContact() {
   const context = useContext(ContactContext);
   if (!context) throw new Error('useContact must be used inside ContactProvider');
   return context;
-}
+}

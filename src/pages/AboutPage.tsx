@@ -9,8 +9,8 @@ export function AboutPage() {
   return (
     <div className="page-shell about-page">
       <PageIntro
-        title="Engineering with a wider perspective."
-        description="I build reliable backend systems with C# and .NET, focusing on API design, data integrity, real-time communication, and maintainable architecture."
+        title="About me"
+        description="I’m a backend developer working with C# and .NET, studying Software Engineering at Tomsk Polytechnic University."
       />
 
       <section className="about-grid">
@@ -52,30 +52,30 @@ export function AboutPage() {
 
         <div className="about-content">
           <Reveal className="content-card">
-            <span className="eyebrow">About me</span>
+            <span className="eyebrow">Background</span>
 
-            <h2>How I approach the work.</h2>
+            <h2>How I approach development.</h2>
 
             <div className="about-copy">
               <p>
-                <strong>Engineering fundamentals</strong>
-                I focus on building maintainable backend applications with
-                C# and ASP.NET Core, emphasizing clean code, data integrity,
-                and reliable API design.
+                <strong>Backend and data</strong>
+                I write C# and ASP.NET Core services, work with relational
+                databases, use EF Core alongside Dapper for heavier queries,
+                and handle real-time events over SignalR.
               </p>
 
               <p>
-                <strong>Backend architecture</strong>
-                I work with REST APIs, implement real-time communication using SignalR,
-                and utilize PostgreSQL and Redis. I design system architectures and develop
-                high-performance functions—as demonstrated in my projects.
+                <strong>Shipping and testing</strong>
+                I care about idempotency, clear error handling, containerization
+                with Docker, and running tests in CI before code reaches
+                deployment.
               </p>
 
               <p>
-                <strong>Continuous growth</strong>
-                I am studying Software Engineering at Tomsk Polytechnic University
-                and working on practical projects to refine my engineering skills.
-                My next goal is to secure a backend engineering internship or junior role.
+                <strong>Where I’m heading</strong>
+                I study Software Engineering at TPU and build hands-on projects
+                to get stronger in backend engineering. Looking for a backend
+                internship or junior position.
               </p>
             </div>
 
@@ -87,7 +87,7 @@ export function AboutPage() {
 
               <div>
                 <strong>Backend</strong>
-                <span>Engineering focus</span>
+                <span>Main focus</span>
               </div>
 
               <div>

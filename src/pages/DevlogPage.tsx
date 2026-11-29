@@ -2,13 +2,12 @@ import { devlogEntries } from '../shared/data/devlog';
 import { PageIntro } from '../shared/ui/PageIntro';
 import { Reveal } from '../shared/ui/Reveal';
 
-
 export function DevlogPage() {
   return (
     <div className="page-shell devlog-page">
       <PageIntro
-        title="Small releases, visible progress."
-        description="A concise timeline of projects, technical direction and platform changes."
+        title="Devlog"
+        description="Notes on projects, stack changes, and what I’ve been building."
       />
       <section className="timeline">
         {devlogEntries.map((entry, index) => (

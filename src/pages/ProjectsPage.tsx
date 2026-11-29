@@ -17,8 +17,8 @@ export function ProjectsPage() {
   return (
     <div className="page-shell">
       <PageIntro
-        title="Work shaped by systems thinking."
-        description="Backend services, product experiments and native applications—each documented as an engineering case study."
+        title="Projects"
+        description="Backend services, local processing tools, and smaller apps I’ve built on my own and in teams."
         visual={(
           <div className="project-intro-visual" aria-hidden="true">
             {previewImages.map((image, index) => (

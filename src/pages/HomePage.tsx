@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom';
 import { featuredProjects } from '../features/projects/model/projects';
 import { ProjectCard } from '../features/projects/ui/ProjectCard';
@@ -10,18 +9,18 @@ import { Reveal } from '../shared/ui/Reveal';
 const principles = [
   {
     number: '01',
-    title: 'Fundamentals first',
-    text: 'Reliable APIs, explicit contracts, data integrity, and maintainable code built on solid software engineering principles.',
+    title: 'Clear contracts and data integrity',
+    text: 'I design predictable APIs, keep data schemas consistent, and write code that is straightforward to read and maintain.',
   },
   {
     number: '02',
-    title: 'Backend engineering',
-    text: 'Building backend systems with C# and ASP.NET Core, combining relational databases, real-time communication, caching, and automated testing.',
+    title: 'Practical .NET backend',
+    text: 'I build services on C# and ASP.NET Core with PostgreSQL, EF Core, Dapper, SignalR, Docker, and automated tests.',
   },
   {
     number: '03',
-    title: 'Consistency compounds',
-    text: 'Continuous learning, iterative project development, and the discipline to improve both engineering skills and personal performance.',
+    title: 'Steady iteration',
+    text: 'I finish projects, review trade-offs honestly, and improve both technical depth and everyday discipline over time.',
   },
 ];
 
@@ -41,17 +40,16 @@ export function HomePage() {
 
         <div className="home-hero__content">
           <h1>
-            Reliable systems.
+            Backend systems
             <br />
-            Quiet confidence.
+            in C# and .NET.
           </h1>
 
           <p>
-            I’m a Backend Developer specializing in C# and .NET,
-            studying Software Engineering at Tomsk Polytechnic University.
-            I build APIs, real-time services, and data-driven backend
-            systems with a focus on reliability, data integrity, and
-            maintainable architecture.
+            I’m a Software Engineering student at Tomsk Polytechnic University
+            focused on .NET backend development. I build REST APIs, real-time
+            services, and data-processing pipelines with attention to
+            reliability and clean architecture.
           </p>
 
           <div className="hero-actions">
@@ -60,29 +58,29 @@ export function HomePage() {
               type="button"
               onClick={openContact}
             >
-              Start a conversation
+              Get in touch
             </button>
 
             <Link className="button button--ghost" to="/projects">
-              View selected work
+              See projects
             </Link>
           </div>
         </div>
 
         <a className="hero-scroll" href="#work">
-          Scroll to work <span aria-hidden="true">↓</span>
+          Scroll to projects <span aria-hidden="true">↓</span>
         </a>
       </section>
 
       <section className="section" id="work">
         <Reveal className="section-heading">
           <div>
-            <span className="eyebrow">Selected work</span>
-            <h2>Systems made tangible.</h2>
+            <span className="eyebrow">Selected projects</span>
+            <h2>What I’ve built recently.</h2>
           </div>
 
           <Link to="/projects">
-            Explore all projects <span aria-hidden="true">↗</span>
+            All projects <span aria-hidden="true">↗</span>
           </Link>
         </Reveal>
 
@@ -97,9 +95,9 @@ export function HomePage() {
 
       <section className="section section--split">
         <Reveal>
-          <span className="eyebrow">Engineering approach</span>
+          <span className="eyebrow">How I work</span>
           <h2>
-            Architecture should make the difficult things calmer.
+            Less magic, fewer surprises in production.
           </h2>
         </Reveal>
 
@@ -121,11 +119,11 @@ export function HomePage() {
         <Reveal className="section-heading">
           <div>
             <span className="eyebrow">Stack</span>
-            <h2>What I build with.</h2>
+            <h2>Tools I use in practice.</h2>
           </div>
 
           <Link to="/about">
-            Full profile <span aria-hidden="true">↗</span>
+            More about me <span aria-hidden="true">↗</span>
           </Link>
         </Reveal>
 
@@ -147,11 +145,11 @@ export function HomePage() {
         <Reveal className="section-heading">
           <div>
             <span className="eyebrow">Devlog</span>
-            <h2>Recent progress.</h2>
+            <h2>Recent milestones.</h2>
           </div>
 
           <Link to="/devlog">
-            Full timeline <span aria-hidden="true">↗</span>
+            Full log <span aria-hidden="true">↗</span>
           </Link>
         </Reveal>
 
@@ -171,8 +169,8 @@ export function HomePage() {
       <section className="section">
         <Reveal className="cta-card">
           <div className="cta-card__copy">
-            <span className="eyebrow">Have a challenge?</span>
-            <h2>Let’s turn complexity into a dependable product.</h2>
+            <span className="eyebrow">Contact</span>
+            <h2>Open to backend internships and junior roles.</h2>
 
             <button
               className="button button--primary"

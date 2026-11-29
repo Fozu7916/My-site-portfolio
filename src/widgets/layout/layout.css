@@ -8,8 +8,6 @@
   padding: max(18px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 18px max(var(--gutter), env(safe-area-inset-left));
 }
 
-/* The blur lives on a pseudo-element: a backdrop-filter on the header itself
-   would trap the fixed mobile menu inside the header box. */
 .site-header::before {
   position: absolute;
   inset: 0;
@@ -108,7 +106,6 @@
 .menu-button[aria-expanded="true"] .menu-button__bars i:first-child { top: 4.25px; transform: rotate(45deg); }
 .menu-button[aria-expanded="true"] .menu-button__bars i:last-child { top: 4.25px; transform: rotate(-45deg); }
 
-/* Footer */
 .site-footer {
   padding: 40px var(--gutter) max(24px, env(safe-area-inset-bottom));
   border-top: 1px solid rgba(226,227,237,.08);
@@ -173,7 +170,6 @@
   .menu-button { display: grid; justify-self: end; }
   .header-cta { display: none; }
 
-  /* Full-screen menu under the header bar */
   .site-nav {
     position: fixed;
     z-index: 1;

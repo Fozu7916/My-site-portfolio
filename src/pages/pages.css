@@ -95,7 +95,6 @@
 .cta-links a span:first-child { color: var(--muted); font-size: 14px; }
 .cta-links a span:last-child { overflow-wrap: anywhere; text-align: right; }
 
-/* Home: stack and recent progress */
 .stack-grid { display: grid; }
 .stack-row { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: baseline; gap: 16px 40px; padding: 22px 0; border-top: 1px solid var(--interactive); }
 .stack-row:last-child { border-bottom: 1px solid var(--interactive); }
@@ -149,7 +148,6 @@
   filter: saturate(.7) brightness(.72);
 }
 
-/* Segmented filter: never wraps, scrolls sideways if it ever has to */
 .filter-list {
   display: flex;
   max-width: 100%;
@@ -331,7 +329,6 @@
   font-size: 15px;
 }
 
-/* Every entry gets a marker so dates stay aligned; the newest is filled */
 .timeline__entry time::before {
   flex: none;
   width: 9px;
@@ -344,7 +341,6 @@
 .timeline__entry:first-child time { color: var(--text); }
 .timeline__entry:first-child time::before { border-color: var(--cobalt); background: var(--cobalt); box-shadow: 0 0 0 4px rgba(82,102,235,.25); }
 
-/* Title and text sit side by side, so wide screens don't leave a hole on the right */
 .timeline__entry > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: 12px 48px; }
 .timeline__entry h2 { margin: 0; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.25; }
 .timeline__entry p { max-width: 640px; margin: 4px 0 0; font-size: 16px; line-height: 1.6; }
@@ -509,7 +505,6 @@
   .project-next:hover { border-color: rgba(226,227,237,.2); background: #22222f; }
 }
 
-/* ───────── Tablet ───────── */
 @media (max-width: 900px) {
   .project-intro-visual { max-width: 560px; height: 280px; margin-inline: auto; }
 
@@ -532,7 +527,6 @@
   .project-detail__facts article,
   .project-detail__facts article:last-child { padding: 0 0 16px; border-top: 0; border-bottom: 1px solid var(--interactive); }
 
-  /* Compact profile: small avatar beside the name, links underneath */
   .profile-card {
     position: static;
     display: grid;
@@ -550,7 +544,6 @@
   .profile-socials { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
 }
 
-/* ───────── Phone ───────── */
 @media (max-width: 640px) {
   .project-intro-visual { display: none; }
 
@@ -589,7 +582,6 @@
   .project-detail__facts article:last-child { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 0; border-bottom: 1px solid var(--interactive); }
   .project-detail__facts strong { order: 2; font-size: 18px; text-align: right; }
 
-  /* Screenshots become a swipeable strip instead of a tall stack */
   .project-gallery { padding: 16px 0 16px 16px; }
   .project-gallery__heading { padding-right: 16px; }
   .project-gallery__track,

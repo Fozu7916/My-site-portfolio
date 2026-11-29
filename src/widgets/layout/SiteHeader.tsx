@@ -28,8 +28,6 @@ export function SiteHeader() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // While the mobile menu is open: lock page scroll, close on Escape,
-  // and close if the viewport grows into the desktop layout.
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && setMenuOpen(false);

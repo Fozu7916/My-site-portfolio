@@ -13,8 +13,8 @@ export function HallOfFamePage() {
   return (
     <div className="page-shell hall-of-fame-page">
       <PageIntro
-        title="Results built through curiosity and discipline."
-        description="Selected milestones in engineering, academics, education and powerlifting."
+        title="Achievements"
+        description="Olympiads, hackathons, conferences, and lifting numbers."
       />
 
       <div className="hof-grid">
@@ -141,4 +141,4 @@ export function HallOfFamePage() {
 
     </div>
   );
-}
+}
