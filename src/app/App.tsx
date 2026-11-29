@@ -11,11 +11,8 @@ import { AppLayout } from '../widgets/layout/AppLayout';
 import '../pages/pages.css';
 
 const legacyRoutes: Record<string, string> = {
-  '/cpp/second': '/projects/password-generator',
-  '/cpp/fourth': '/projects/bank-system',
-  '/cpp/fifth': '/projects/qf-player',
   '/react/alekseybook': '/projects/alekseybook',
-  '/python/hacaton': '/projects/mediahub',
+  '/python/hacaton': '/projects/hacaton-pro-techno',
 };
 
 export function App() {
