@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Aleksey Shikin',
   role: 'Backend Developer · C# / .NET',
-  email: '',
+  email: 'alekseylis211@mail.ru',
   telegram: '@FozuZXC',
   telegramUrl: 'https://t.me/FozuZXC',
   telegramChannelUrl: 'https://t.me/+MAwXHuFGbMU4ZjAy',
@@ -14,27 +14,26 @@ export const profile = {
 export const skills = [
   {
     category: 'Backend',
-    items: ['C#', '.NET 10', 'ASP.NET Core', 'Entity Framework Core', 'Go (learning)'],
+    items: ['C#', '.NET 10', 'ASP.NET Core', 'Entity Framework Core', 'Dapper', 'Go (learning)'],
   },
   {
     category: 'Databases',
-    items: ['PostgreSQL', 'MongoDB', 'Redis'],
+    items: ['PostgreSQL', 'MySQL'],
   },
   {
     category: 'Message Brokers',
-    items: ['RabbitMQ (learning)', 'Apache Kafka (learning)'],
+    items: ['RabbitMQ (learning)'],
   },
   {
     category: 'DevOps & Cloud',
     items: [
       'Git', 'GitHub', 'GitHub Actions',
-      'Linux', 'Docker', 'Kubernetes (learning)', 'Nginx',
-      'AWS (learning)', 'Microsoft Azure (learning)',
+      'Linux', 'Docker', 'Nginx',
     ],
   },
   {
     category: 'Frontend',
-    items: ['TypeScript', 'React'],
+    items: ['TypeScript', 'React', 'Vite'],
   },
 ] as const;
 
