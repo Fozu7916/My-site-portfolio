@@ -23,6 +23,7 @@ export interface Project {
   layers: ProjectLayer[];
   metrics: ProjectMetric[];
   github: string;
+  demo?: string;
   images: string[];
   featured?: boolean;
   status?: string;
@@ -89,6 +90,7 @@ export const projects: Project[] = [
       { value: 'CI/CD', label: 'Tests gate deploy' },
     ],
     github: 'https://github.com/Fozu7916/offline-first-messenger',
+    demo: 'https://messenger1-g19r.onrender.com',
     images: [
       '/images/Messenger/Messenger1.png',
       '/images/Messenger/Messenger2.png',
@@ -210,6 +212,7 @@ export const projects: Project[] = [
       { value: 'JWT', label: 'Authenticated API' },
     ],
     github: 'https://github.com/Fozu7916/AlekseyBook',
+    demo: 'https://fozu7916.github.io/ItTest/',
     images: [
       '/images/Alekseybook/Alekseybook1.png',
       '/images/Alekseybook/Alekseybook2.png',

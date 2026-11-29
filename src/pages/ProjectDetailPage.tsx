@@ -24,6 +24,11 @@ export function ProjectDetailPage() {
           <p>{project.summary}</p>
           <div className="project-detail__actions">
             <a className="button button--primary" href={project.github} target="_blank" rel="noreferrer">View source</a>
+            {project.demo && (
+              <a className="button button--ghost" href={project.demo} target="_blank" rel="noreferrer">
+                Live demo <span aria-hidden="true">↗</span>
+              </a>
+            )}
             <Link className="button button--ghost" to="/projects">All projects</Link>
           </div>
         </div>
