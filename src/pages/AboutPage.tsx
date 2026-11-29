@@ -75,7 +75,7 @@ export function AboutPage() {
                 <strong>Continuous growth</strong>
                 I am studying Software Engineering at Tomsk Polytechnic University
                 and working on practical projects to refine my engineering skills.
-                My next goal is to secure an internship at T-Bank.
+                My next goal is to secure a backend engineering internship or junior role.
               </p>
             </div>
 
@@ -118,4 +118,4 @@ export function AboutPage() {
       </section>
     </div>
   );
-}
+}
