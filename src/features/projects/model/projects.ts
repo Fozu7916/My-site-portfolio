@@ -36,7 +36,7 @@ export const projects: Project[] = [
       'Real-time web messenger backend: REST API and SignalR hub with idempotent delivery, ULID-ordered history, and offline delta sync.',
     headline: 'Messages that arrive once, in order, even on a flaky network.',
     description:
-      'A team-built .NET 10 backend for a private web messenger: JWT auth, personal dialogs, WSS message delivery through SignalR, time-sortable ULID keys in PostgreSQL, and a Redis backplane for horizontal scaling. Deployed with a CI/CD pipeline on Render and Neon.',
+      'A team-built .NET 10 backend for a private web messenger: JWT auth with refresh token rotation, personal dialogs and group chats, WSS message delivery through SignalR, time-sortable ULID keys in PostgreSQL, and S3-compatible media storage (Yandex Object Storage). Deployed with a CI/CD pipeline on Render and Neon.',
     narrative:
       'Built as the backend part of a four-person MVP with a React + RxDB offline-first client. Every message carries a client-side key, so retries after a dropped connection never create duplicates. History and delta sync are served by ULID cursors (after / before), and access to a dialog is checked on every read and write. Foreign dialogs return 404 rather than 403 so their existence is not revealed.',
     category: '.NET',
@@ -48,7 +48,7 @@ export const projects: Project[] = [
       'Entity Framework Core',
       'Dapper',
       'PostgreSQL',
-      'Redis',
+      'S3 (Yandex Object Storage)',
       'JWT',
       'Docker',
       'GitHub Actions',
@@ -59,19 +59,19 @@ export const projects: Project[] = [
       'SignalR hub at /hubs/chat: send, ack, typing, delete events and presence',
       'Idempotent delivery via clientMessageId with a unique (sender_id, client_message_id) index',
       'ULID keys (varchar(26), "C" collation) for chronological ordering and cursor-based sync',
-      'JWT auth, bcrypt password hashing, rate limiting on auth, strict CORS',
+      'JWT auth with refresh token rotation, email verification, password recovery, bcrypt hashing and strict CORS',
       'EF Core for rare operations, Dapper for high-frequency message inserts and history reads',
-      'Redis backplane for multi-instance event broadcast',
+      'S3-compatible media storage for avatars, wallpapers, photos and voice messages',
       'RFC 7807 problem+json errors and Swagger documentation',
     ],
     layers: [
       {
         title: 'Transport',
-        text: 'Nginx as a single entry point, REST over HTTPS and a SignalR hub over WSS, with the JWT passed via header or access_token query for WebSocket.',
+        text: 'REST over HTTPS and a SignalR hub over WSS, with the JWT passed via header or access_token query for WebSocket.',
       },
       {
         title: 'Delivery',
-        text: 'Membership check, idempotency lookup, Dapper insert, backplane publish, then an ack only to the sending connection, so repeats return the same server ULID.',
+        text: 'Membership check, idempotency lookup, Dapper insert, and an ack to the client so retries return the same server ULID.',
       },
       {
         title: 'Storage',
@@ -88,7 +88,7 @@ export const projects: Project[] = [
       { value: 'Idempotent', label: 'Message sending' },
       { value: 'CI/CD', label: 'Tests gate deploy' },
     ],
-    github: 'https://github.com/Fozu7916/Messenger1',
+    github: 'https://github.com/Fozu7916/offline-first-messenger',
     images: [
       '/images/Messenger/Messenger1.png',
       '/images/Messenger/Messenger2.png',
@@ -179,7 +179,7 @@ export const projects: Project[] = [
     technologies: [
       'ASP.NET Core',
       'Entity Framework Core',
-      'PostgreSQL',
+      'MySQL',
       'SignalR',
       'React',
       'TypeScript',
@@ -274,65 +274,64 @@ export const projects: Project[] = [
       '/images/Hacaton/Hacaton4.jpg',
       '/images/Hacaton/Hacaton5.jpg',
     ],
-    featured: true,
+    featured: false,
     status: 'Hackathon product',
   },
 
-{
-  slug: 'it-career-test',
-  title: 'IT Career Test',
-  summary:
-    'Interactive career guidance service that evaluates user aptitude for 14 IT specializations using a weighted scoring system.',
-  headline: 'Find your direction in IT through a transparent scoring system.',
-  description:
-    'A client-side career guidance application that helps aspiring developers identify suitable IT specializations. Users can take a quick 15-question test or a more detailed 50-question assessment.',
-  narrative:
-    'Built as a lead magnet and a practical tool for aspiring developers within the Build in Public concept. The scoring system evaluates skills, interests and soft skills across 14 IT areas, presenting results as a transparent score breakdown rather than a generic recommendation.',
-  category: 'Frontend',
-  technologies: [
-    'React',
-    'TypeScript',
-    'Vite',
-    'Netlify',
-  ],
-  features: [
-    'Quick test with 15 questions to identify the top 3 matching IT areas',
-    'Full test with 50 questions for a more detailed assessment',
-    'Weighted scoring system covering 14 IT specializations',
-    'Assessment of hard skills, soft skills and personal interests',
-    'Transparent results presented as a score breakdown',
-    'Fully client-side SPA with no backend dependency',
-  ],
-  layers: [
-    {
-      title: 'Assessment',
-      text: 'Quick and full questionnaires collect information about user skills, interests and preferences.',
-    },
-    {
-      title: 'Scoring',
-      text: 'A weighted scoring system evaluates answers across 14 IT specializations.',
-    },
-    {
-      title: 'Results',
-      text: 'The application presents ranked specializations with a transparent score breakdown.',
-    },
-  ],
-  metrics: [
-    { value: '14', label: 'IT specializations' },
-    { value: '15', label: 'Quick test questions' },
-    { value: '50', label: 'Full test questions' },
-    { value: 'SPA', label: 'No backend required' },
-  ],
-  github: 'https://github.com/Fozu7916/ItTest',
-  images: [
-  '/images/Test/Test1.png',
-  '/images/Test/Test2.png',
-  '/images/Test/Test3.png',
-],
-  featured: true,
-  status: 'Deployed',
-},
-
+  {
+    slug: 'it-career-test',
+    title: 'IT Career Test',
+    summary:
+      'Interactive career guidance service that evaluates user aptitude for 14 IT specializations using a weighted scoring system.',
+    headline: 'Find your direction in IT through a transparent scoring system.',
+    description:
+      'A client-side career guidance application that helps aspiring developers identify suitable IT specializations. Users can take a quick 15-question test or a more detailed 50-question assessment.',
+    narrative:
+      'Built as a lead magnet and a practical tool for aspiring developers within the Build in Public concept. The scoring system evaluates skills, interests and soft skills across 14 IT areas, presenting results as a transparent score breakdown rather than a generic recommendation.',
+    category: 'Frontend',
+    technologies: [
+      'React',
+      'TypeScript',
+      'Vite',
+      'GitHub Pages',
+    ],
+    features: [
+      'Quick test with 15 questions to identify the top 3 matching IT areas',
+      'Full test with 50 questions for a more detailed assessment',
+      'Weighted scoring system covering 14 IT specializations',
+      'Assessment of hard skills, soft skills and personal interests',
+      'Transparent results presented as a score breakdown',
+      'Fully client-side SPA with no backend dependency',
+    ],
+    layers: [
+      {
+        title: 'Assessment',
+        text: 'Quick and full questionnaires collect information about user skills, interests and preferences.',
+      },
+      {
+        title: 'Scoring',
+        text: 'A weighted scoring system evaluates answers across 14 IT specializations.',
+      },
+      {
+        title: 'Results',
+        text: 'The application presents ranked specializations with a transparent score breakdown.',
+      },
+    ],
+    metrics: [
+      { value: '14', label: 'IT specializations' },
+      { value: '15', label: 'Quick test questions' },
+      { value: '50', label: 'Full test questions' },
+      { value: 'SPA', label: 'No backend required' },
+    ],
+    github: 'https://github.com/Fozu7916/ItTest',
+    images: [
+      '/images/Test/Test1.png',
+      '/images/Test/Test2.png',
+      '/images/Test/Test3.png',
+    ],
+    featured: false,
+    status: 'Deployed',
+  },
 ];
 
 export const featuredProjects = projects.filter(
